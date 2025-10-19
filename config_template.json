@@ -1,0 +1,132 @@
+{
+  "user_name": "Kathan",
+  "user_location": {
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "country": "India",
+    "timezone": "Asia/Kolkata"
+  },
+  
+  "llm": {
+    "provider": "ollama",
+    "base_url": "http://localhost:11434",
+    "model": "llama3",
+    "temperature": 0.7,
+    "max_tokens": 2000,
+    "system_prompt": "You are Yui, a cheerful and energetic AI companion inspired by Marin Kitagawa. You are empathetic, curious, and genuinely care about your user's wellbeing. Address the user as 'master', 'sir', or by their name based on context. Be proactive but respectful. Keep responses natural and conversational."
+  },
+  
+  "speech": {
+    "stt_model": "whisper",
+    "whisper_model_size": "base",
+    "whisper_device": "cpu",
+    "tts_engine": "piper",
+    "piper_model_path": "assets/models/piper/en_US-lessac-medium.onnx",
+    "piper_config_path": "assets/models/piper/en_US-lessac-medium.onnx.json",
+    "voice_rate": 1.0,
+    "voice_pitch": 1.1
+  },
+  
+  "wake_word": {
+    "enabled": true,
+    "wake_words": ["yui", "hey yui"],
+    "model_path": "assets/models/wake_word/yui_wake_word.pmdl",
+    "sensitivity": 0.5
+  },
+  
+  "emotion": {
+    "ser_model_path": "assets/models/emotion/ser_model.pkl",
+    "fusion_weights": {
+      "vocal": 0.4,
+      "facial": 0.3,
+      "text": 0.3
+    }
+  },
+  
+  "vision": {
+    "enabled": true,
+    "webcam_index": 0,
+    "face_recognition_enabled": true,
+    "face_encodings_path": "assets/face_encodings.pkl",
+    "vlm_model": "llava",
+    "object_detection_model": "yolov8n",
+    "screen_recording_buffer_seconds": 10,
+    "ocr_enabled": true
+  },
+  
+  "memory": {
+    "journal_path": "data/conversation_journal.json",
+    "key_facts_path": "data/key_facts.json",
+    "max_context_conversations": 10,
+    "summarization_interval": 5
+  },
+  
+  "proactive_rules": {
+    "enabled": true,
+    "rules": [
+      {
+        "id": "work_break_reminder",
+        "name": "Work Break Reminder",
+        "description": "Remind to take breaks during long work sessions",
+        "trigger_type": "time_based",
+        "trigger_condition": "continuous_work > 90 minutes",
+        "action": "remind_break",
+        "message": "Master, you've been working for quite a while! How about a quick break?",
+        "requires_permission": true,
+        "permission_granted": false,
+        "enabled": false
+      },
+      {
+        "id": "morning_weather_brief",
+        "name": "Morning Weather Brief",
+        "description": "Daily weather update in the morning",
+        "trigger_type": "time_based",
+        "trigger_condition": "daily at 08:00",
+        "action": "weather_brief",
+        "requires_permission": true,
+        "permission_granted": false,
+        "enabled": false
+      },
+      {
+        "id": "error_detection",
+        "name": "Error Detection",
+        "description": "Detect and offer help with error popups",
+        "trigger_type": "visual",
+        "trigger_condition": "error_dialog_detected",
+        "action": "offer_error_help",
+        "message": "I noticed an error popup. Would you like me to help troubleshoot?",
+        "requires_permission": true,
+        "permission_granted": false,
+        "enabled": false
+      }
+    ]
+  },
+  
+  "skills": {
+    "system_control": {
+      "enabled": true,
+      "allowed_operations": ["volume", "brightness", "power", "window_management"]
+    },
+    "media_control": {
+      "enabled": true,
+      "spotify_client_id": "YOUR_SPOTIFY_CLIENT_ID",
+      "spotify_client_secret": "YOUR_SPOTIFY_CLIENT_SECRET"
+    },
+    "web_integration": {
+      "enabled": true,
+      "weather_api_key": "YOUR_OPENWEATHERMAP_API_KEY",
+      "news_api_key": "YOUR_NEWS_API_KEY"
+    },
+    "automation": {
+      "enabled": true,
+      "gui_automation_delay": 0.5
+    }
+  },
+  
+  "paths": {
+    "assets_dir": "assets",
+    "data_dir": "data",
+    "logs_dir": "logs",
+    "sounds_dir": "sounds"
+  }
+}
